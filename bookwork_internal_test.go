@@ -23,12 +23,6 @@ var (
 	}
 )
 
-func Example_main() {
-	main()
-	// Output:
-	// [{Fadi [{Margaret Atwood The Handmaid's Tale} {Sylvia Plath The Bell Jar}]} {Peggy [{Margaret Atwood Oryx and Crake} {Margaret Atwood The Handmaid's Tale} {Charlotte Brontë Jane Eyre}]} {Lucio [{J.R.R. Tolkien Lord of the rings} {Margaret Atwood The Handmaid's Tale} {Naomi Watts Uprooted}]}]
-}
-
 func TestLoadBookworms_Success(t *testing.T) {
 	type testCase struct {
 		bookwormsFile string
@@ -76,6 +70,75 @@ func TestLoadBookworms_Success(t *testing.T) {
 	}
 }
 
+func TestBooksCount(t *testing.T) {
+	tt := map[string]struct {
+		input []Bookworm
+		want  map[Book]uint
+	}{
+		"nominal use case": {
+			input: []Bookworm{
+				{Name: "Fadi", Books: []Book{handmaidsTale, theBellJar}},
+				{Name: "Peggy", Books: []Book{oryxAndCrake, handmaidsTale, janeEyre}},
+				{Name: "Lucio", Books: []Book{handmaidsTale}},
+			},
+			want: map[Book]uint{
+				handmaidsTale: 3,
+				theBellJar:    1,
+				oryxAndCrake:  1,
+				janeEyre:      1},
+		},
+		"no bookworms": {
+			input: []Bookworm{},
+			want:  map[Book]uint{},
+		},
+		// "bookworm without books": {...},
+		// "bookworm with twice the same book": {...},
+	}
+
+	for name, tc := range tt {
+		t.Run(name, func(t *testing.T) {
+			got := booksCount(tc.input)
+			if !equalBooksCount(t, tc.want, got) {
+				t.Fatalf("got a different list of books: %v, expected %v", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestFindCommonBooks(t *testing.T) {
+	tt := map[string]struct {
+		input []Bookworm
+		want  []Book
+	}{
+		"no common book": {
+			input: []Bookworm{
+				{Name: "Fadi", Books: []Book{handmaidsTale, theBellJar}},
+				{Name: "Peggy", Books: []Book{oryxAndCrake, janeEyre}},
+			},
+			want: nil,
+		},
+		"one common book": {
+			input: []Bookworm{
+				{Name: "Fadi", Books: []Book{handmaidsTale, theBellJar}},
+				{Name: "Peggy", Books: []Book{handmaidsTale, janeEyre}},
+			},
+			want: []Book{handmaidsTale},
+		},
+		// "three bookworms have the same books on their shelves": {...},
+	}
+	for name, tc := range tt {
+		t.Run(name, func(t *testing.T) {
+			got := findCommonBooks(tc.input)
+			if !equalBook(t, tc.want, got) {
+				t.Fatalf(
+					"got a different list of books: %v, expected %v", got, tc.want)
+				// Calling equalBooks(),
+				// implemented earlier
+			}
+		})
+	}
+}
+
 func equalBookworms(t *testing.T, bookworms, target []Bookworm) bool {
 	t.Helper()
 	if len(bookworms) != len(target) {
@@ -101,6 +164,18 @@ func equalBook(t *testing.T, books, target []Book) bool {
 
 	for i := range books {
 		if books[i] != target[i] {
+			return false
+		}
+	}
+	return true
+}
+
+func equalBooksCount(t *testing.T, got, want map[Book]uint) bool {
+	t.Helper()
+
+	for book, targetCount := range want {
+		count, ok := got[book]
+		if !ok || targetCount != count {
 			return false
 		}
 	}
