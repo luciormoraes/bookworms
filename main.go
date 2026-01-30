@@ -25,11 +25,22 @@ func main() {
 
 	fmt.Println("Here are the books in common:")
 	displayBooks(commonBooks)
+
+	recommendations := recommendOtherBooks(bookworms)
+	displayRecommendations(recommendations)
 }
 
 // displayBooks prints out the titles and authors of a list of books
 func displayBooks(books []Book) {
 	for _, book := range books {
 		fmt.Println("-", book.Title, "by", book.Author)
+	}
+}
+
+func displayRecommendations(recommendations []Bookworm) {
+	for _, bookworm := range recommendations {
+		fmt.Printf("\nHere are the recommendations for %s:\n", bookworm.Name)
+		displayBooks(bookworm.Books)
+		fmt.Println()
 	}
 }

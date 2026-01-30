@@ -3,5 +3,22 @@ package main
 func Example_main() {
 	main()
 	// Output:
-	// [{Fadi [{Margaret Atwood The Handmaid's Tale} {Sylvia Plath The Bell Jar}]} {Peggy [{Margaret Atwood Oryx and Crake} {Margaret Atwood The Handmaid's Tale} {Charlotte Brontë Jane Eyre}]} {Lucio [{J.R.R. Tolkien Lord of the rings} {Margaret Atwood The Handmaid's Tale} {Naomi Watts Uprooted}]}]
+	// Here are the books in common:
+	// - The Handmaid's Tale by Margaret Atwood
+	//
+	// Here are the recommendations for Fadi:
+	// - Jane Eyre by Charlotte Brontë
+	// - Lord of the rings by J.R.R. Tolkien
+	// - Oryx and Crake by Margaret Atwood
+	// - Uprooted by Naomi Watts
+	//
+	// Here are the recommendations for Peggy:
+	// - Lord of the rings by J.R.R. Tolkien
+	// - Uprooted by Naomi Watts
+	// - The Bell Jar by Sylvia Plath
+	//
+	// Here are the recommendations for Lucio:
+	// - Jane Eyre by Charlotte Brontë
+	// - Oryx and Crake by Margaret Atwood
+	// - The Bell Jar by Sylvia Plath
 }

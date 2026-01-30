@@ -21,6 +21,7 @@ var (
 	lordOfTheRings = Book{
 		Author: "J.R.R. Tolkien", Title: "Lord of the rings",
 	}
+	ilPrincipe = Book{Author: "Niccolò Machiavelli", Title: "Il Principe"}
 )
 
 func TestLoadBookworms_Success(t *testing.T) {

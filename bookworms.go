@@ -73,12 +73,35 @@ func findCommonBooks(bookworms []Bookworm) []Book {
 }
 
 // sortBooks sorts the books by Author and then Title.
+// func sortBooks(books []Book) []Book {
+// 	sort.Slice(books, func(i, j int) bool {
+// 		if books[i].Author != books[j].Author {
+// 			return books[i].Author < books[j].Author
+// 		}
+// 		return books[i].Title < books[j].Title
+// 	})
+// 	return books
+// }
+
+// byAuthor is a list of Book. Defining a custom type to implement sort.Interface
+type byAuthor []Book
+
+// Len implements sort.Interface by returning the length of BookByAuthor.
+func (b byAuthor) Len() int { return len(b) }
+
+// Swap implements sort.Interface and swaps two books.
+func (b byAuthor) Swap(i, j int) { b[i], b[j] = b[j], b[i] }
+
+// Less implements sort.Interface and returns BookByAuthor sorted by Author and then Title.
+func (b byAuthor) Less(i, j int) bool {
+	if b[i].Author != b[j].Author {
+		return b[i].Author < b[j].Author
+	}
+	return b[i].Title < b[j].Title
+}
+
+// sortBooks sorts the books by Author and then Title in alphabetical order.
 func sortBooks(books []Book) []Book {
-	sort.Slice(books, func(i, j int) bool {
-		if books[i].Author != books[j].Author {
-			return books[i].Author < books[j].Author
-		}
-		return books[i].Title < books[j].Title
-	})
+	sort.Sort(byAuthor(books))
 	return books
 }
